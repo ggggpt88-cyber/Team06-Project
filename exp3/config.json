@@ -1,0 +1,15 @@
+{
+  "methods": ["DNO", "DRM-GL", "DRM-MC", "PINNtegrate", "Fast-I", "Analytical-I"],
+  "problem": "two-turn",
+  "train_n": 32,
+  "eval_n": 512,
+  "steps": 30000,
+  "seed": 0,
+  "lr": 0.001,
+  "width": 64,
+  "depth": 3,
+  "ode_weight": 1.0,
+  "threads": 1,
+  "i_lr": 0.01,
+  "analytic_rho": 0.2
+}
