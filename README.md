@@ -2,11 +2,11 @@
 
 This repository contains the one-turn Poisson benchmark, the minimum-surface benchmark and the two-turn Poisson experiment. The three Python experiments write CSV results when run.
 
-| Experiment | Final presentation | Methods |
-|---|---|---|
-| exp1 | Slides 9–11 | DNO, DRM-GL, DRM-MC, PINNtegrate |
-| exp2 | Slides 12–14 | DNO, DRM-GL, DRM-MC, PINNtegrate |
-| exp3 | Slides 18–21 | DNO, DRM-GL, DRM-MC, PINNtegrate, Fast-I, Analytical-I |
+| Experiment | Methods |
+|---|---|
+| exp1 | DNO, DRM-GL, DRM-MC, PINNtegrate |
+| exp2 | DNO, DRM-GL, DRM-MC, PINNtegrate |
+| exp3 | DNO, DRM-GL, DRM-MC, PINNtegrate, Fast-I, Analytical-I |
 
 ## Setup
 
@@ -61,7 +61,7 @@ python exp2/analyze.py --out results/exp2
 
 This runs seed 0, 50,000 Adam updates per method, learning rate 0.001, PINN residual weight 10 and a separate 512-point weighted evaluation rule. The exact reference is the catenoid with unit endpoint radii and area approximately 5.991797. Use `--n 16 32 64` for all training resolutions in the original archive. The CLI names `Quad`, `MC` and `PINN` correspond to DRM-GL, DRM-MC and PINNtegrate.
 
-The run directory contains one subdirectory per method and resolution. Each has `history.csv`, `checkpoints.csv`, `best_gap_profile.csv`, `final_profile.csv`, `run.csv` and any threshold profiles actually reached. The checkpoints include the first nonnegative gap at or below 1%, the smallest nonnegative evaluation gap and the final update. The analysis command adds `summary.csv` and `discrete_reference.csv`. The latter is the L-BFGS-B reference for the piecewise-linear radius objective. The presentation time metric is the first threshold checkpoint’s `opt_wall_s` recorded by the optimizer loop.
+The run directory contains one subdirectory per method and resolution. Each has `history.csv`, `checkpoints.csv`, `best_gap_profile.csv`, `final_profile.csv`, `run.csv` and any threshold profiles actually reached. The checkpoints include the first nonnegative gap at or below 1%, the smallest nonnegative evaluation gap and the final update. The analysis command adds `summary.csv` and `discrete_reference.csv`. The latter is the L-BFGS-B reference for the piecewise-linear radius objective. The time metric is the first threshold checkpoint’s `opt_wall_s` recorded by the optimizer loop.
 
 If you already have a legacy NPZ/JSON results folder, you can convert it to CSV:
 
