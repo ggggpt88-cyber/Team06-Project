@@ -1,4 +1,4 @@
-"""The six methods used on slides 19-21. CPU float64, no plotting dependencies."""
+"""Models and training settings for the two-turn Poisson experiment."""
 
 from dataclasses import dataclass
 import math

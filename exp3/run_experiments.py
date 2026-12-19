@@ -4,7 +4,6 @@ import argparse
 import csv
 from dataclasses import asdict, replace
 from datetime import datetime, timezone
-import json
 import math
 from pathlib import Path
 import platform
@@ -138,7 +137,6 @@ def run_method(method, c, root, log_every=1000):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=HERE / "config.json")
     parser.add_argument(
         "--out",
         type=Path,
@@ -151,15 +149,13 @@ def main():
     parser.add_argument("--seed", type=int)
     parser.add_argument("--log-every", type=int, default=1000)
     args = parser.parse_args()
-    raw = json.loads(args.config.read_text(encoding="utf8"))
-    defaults = raw.pop("methods")
-    c = Config(**raw)
+    c = Config()
     if args.steps is not None:
         c = replace(c, steps=args.steps)
     if args.seed is not None:
         c = replace(c, seed=args.seed)
     c.validate()
-    methods = args.methods or defaults
+    methods = args.methods or list(METHODS)
     if (
         not methods
         or any(m not in METHODS for m in methods)
