@@ -25,9 +25,9 @@ from common import (
     discrete_energy,
     tensor,
     density,
+    BUILDERS,
+    solve_reference,
 )
-from methods import BUILDERS
-from reference import solve_reference
 
 TARGETS = (1e-2, 1e-3, 1e-4, 1e-5)
 FIELDS = [
@@ -80,7 +80,7 @@ def runtime_info(threads):
         },
         source_sha256={
             k: hashlib.sha256((source / k).read_bytes()).hexdigest()
-            for k in ["common.py", "methods.py", "train.py", "reference.py"]
+            for k in ["common.py", "train.py"]
         },
     )
 
