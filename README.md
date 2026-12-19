@@ -2,12 +2,6 @@
 
 This repository contains the one-turn Poisson benchmark, the minimum-surface benchmark and the two-turn Poisson experiment. The three Python experiments write CSV results when run.
 
-| Experiment | Methods |
-|---|---|
-| exp1 | DNO, DRM-GL, DRM-MC, PINNtegrate |
-| exp2 | DNO, DRM-GL, DRM-MC, PINNtegrate |
-| exp3 | DNO, DRM-GL, DRM-MC, PINNtegrate, Fast-I, Analytical-I |
-
 ## Setup
 
 From the repository root, with Python 3.11 or newer:
@@ -22,17 +16,18 @@ Activate the environment with `.venv\Scripts\Activate.ps1` on Windows PowerShell
 python -m pip install -r requirements.txt
 ```
 
-All experiments use CPU and double precision. The minimum-surface solver uses NumPy/SciPy with one BLAS thread per run. The two-turn solver uses PyTorch with one thread by default. The supplied two-turn metadata records Python 3.10.11, NumPy 2.2.6 and PyTorch 2.14.1+cpu for its original verification environment.
+All experiments use CPU and double precision. The minimum-surface solver uses NumPy/SciPy with one BLAS thread per run. The two-turn solver uses PyTorch with one thread by default.
 
 ## Reproduce the experiments
 
+Run the commands below from the repository root. Each output directory must be new. All three experiments include DNO, DRM-GL, DRM-MC and PINNtegrate. The third also includes Fast-I and Analytical-I.
+
 ### exp1
+
+One-turn Poisson problem. The CLI names `NN-Quad` and `NN-MC` correspond to DRM-GL and DRM-MC.
 
 ```text
 python exp1/train.py --train-n 32 --reference-backend scipy --out results/exp1
-python exp1/validate_results.py --results results/exp1
-python exp1/analyze_results.py --results results/exp1
-python exp1/table_results.py --results results/exp1
 ```
 
 This runs the four methods with seed 0, 50,000 Adam updates, learning rate 0.001,
@@ -54,29 +49,25 @@ checkpoints are omitted, so extending the update budget requires a fresh run.
 
 ### exp2
 
+Minimum-surface problem.
+
 ```text
 python exp2/benchmark.py --n 32 --out results/exp2
-python exp2/analyze.py --out results/exp2
 ```
 
-This runs seed 0, 50,000 Adam updates per method, learning rate 0.001, PINN residual weight 10 and a separate 512-point weighted evaluation rule. The exact reference is the catenoid with unit endpoint radii and area approximately 5.991797. Use `--n 16 32 64` for all training resolutions in the original archive. The CLI names `Quad`, `MC` and `PINN` correspond to DRM-GL, DRM-MC and PINNtegrate.
+This runs seed 0, 50,000 Adam updates per method, learning rate 0.001, PINN residual weight 10 and a separate 512-point weighted evaluation rule. The exact reference is the catenoid with unit endpoint radii and area approximately 5.991797. Use `--n 16 32 64` for all training resolutions in a single run. The CLI names `Quad`, `MC` and `PINN` correspond to DRM-GL, DRM-MC and PINNtegrate.
 
-The run directory contains one subdirectory per method and resolution. Each has `history.csv`, `checkpoints.csv`, `best_gap_profile.csv`, `final_profile.csv`, `run.csv` and any threshold profiles actually reached. The checkpoints include the first nonnegative gap at or below 1%, the smallest nonnegative evaluation gap and the final update. The analysis command adds `summary.csv` and `discrete_reference.csv`. The latter is the L-BFGS-B reference for the piecewise-linear radius objective. The time metric is the first threshold checkpoint’s `opt_wall_s` recorded by the optimizer loop.
-
-If you already have a legacy NPZ/JSON results folder, you can convert it to CSV:
-
-```text
-python exp2/convert_archive.py path/to/original/results results/exp2_archive --n 16 32 64
-python exp2/analyze.py --out results/exp2_archive
-```
+The run directory contains one subdirectory per method and resolution. Each has `history.csv`, `checkpoints.csv`, `best_gap_profile.csv`, `final_profile.csv`, `run.csv` and any threshold profiles actually reached. The checkpoints include the first nonnegative gap at or below 1%, the smallest nonnegative evaluation gap and the final update.
 
 ### exp3
+
+Two-turn Poisson problem.
 
 ```text
 python exp3/run_experiments.py --out results/exp3
 ```
 
-`exp3/config.json` is the input configuration. It specifies seed 0, N=32, 512 independent evaluation midpoints, 30,000 Adam updates, network width 64 with three Tanh hidden layers and a base learning rate of 0.001. PINNtegrate, Fast-I and Analytical-I all use a residual weight of 1. Fast-I uses 0.01 for the integral scalar. Analytical-I updates that scalar towards its conditional minimizer on the current batch using a relaxation factor of 0.2.
+The `Config` class in `exp3/models.py` sets seed 0, N=32, 512 independent evaluation midpoints, 30,000 Adam updates, network width 64 with three Tanh hidden layers and a base learning rate of 0.001. PINNtegrate, Fast-I and Analytical-I all use a residual weight of 1. Fast-I uses 0.01 for the integral scalar. Analytical-I updates that scalar towards its conditional minimizer on the current batch using a relaxation factor of 0.2.
 
 Each method writes `history.csv`, `best_gap_profile.csv`, `final_profile.csv` and `summary.csv`. The run root also has a combined `summary.csv` and `run_info.csv`. The training history starts at step zero. The relative gap is half the mean squared derivative error divided by the absolute analytical objective. Threshold time includes optimizer updates and excludes evaluation and file output.
 
