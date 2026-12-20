@@ -318,7 +318,7 @@ def main():
     p.add_argument("--checkpoint-every", type=int, default=500)
     p.add_argument("--diagnostic-every", type=int, default=100)
     p.add_argument("--lr", type=float, default=0.001)
-    p.add_argument("--ode-weight", type=float, default=10)
+    p.add_argument("--ode-weight", type=float, default=1.0)
     p.add_argument("--width", type=int, default=64)
     p.add_argument("--depth", type=int, default=3)
     p.add_argument("--threads", type=int, default=1)
