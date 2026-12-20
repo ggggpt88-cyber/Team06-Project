@@ -176,7 +176,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--eval", type=int, default=512)
     parser.add_argument("--lr", type=float, default=0.001)
-    parser.add_argument("--penalty", type=float, default=10.0)
+    parser.add_argument("--penalty", type=float, default=1.0)
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--out", type=Path, default=Path("results/exp2"))
     args = parser.parse_args()
