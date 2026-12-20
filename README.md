@@ -33,7 +33,7 @@ python exp1/train.py --train-n 32 --reference-backend scipy --out results/exp1
 ```
 
 This runs the four methods with seed 0, 50,000 Adam updates, learning rate 0.001,
-1,024 independent evaluation midpoints, and a PINN residual weight of 10.
+1,024 independent evaluation midpoints, and a PINN residual weight of 1.
 The neural models have three 64-unit Tanh layers. The DNO reference solves the
 same discrete quadratic objective with SciPy's banded solver. To use the
 original optional CVXPY/OSQP reference, install `cvxpy` and `osqp` and pass
@@ -57,7 +57,7 @@ Minimum-surface problem.
 python exp2/train.py --n 32 --out results/exp2
 ```
 
-This runs seed 0, 50,000 Adam updates per method, learning rate 0.001, PINN residual weight 10 and a separate 512-point weighted evaluation rule. The exact reference is the catenoid with unit endpoint radii and area approximately 5.991797. Use `--n 16 32 64` for all training resolutions in a single run. The CLI names `Quad`, `MC` and `PINN` correspond to DRM-GL, DRM-MC and PINNtegrate.
+This runs seed 0, 50,000 Adam updates per method, learning rate 0.001, PINN residual weight 1 and a separate 512-point weighted evaluation rule. The exact reference is the catenoid with unit endpoint radii and area approximately 5.991797. Use `--n 16 32 64` for all training resolutions in a single run. The CLI names `Quad`, `MC` and `PINN` correspond to DRM-GL, DRM-MC and PINNtegrate.
 
 The run directory contains one subdirectory per method and resolution. Each has `history.csv`, `checkpoints.csv`, `best_gap_profile.csv`, `final_profile.csv`, `run.csv` and any threshold profiles actually reached. The checkpoints include the first nonnegative gap at or below 1%, the smallest nonnegative evaluation gap and the final update.
 
