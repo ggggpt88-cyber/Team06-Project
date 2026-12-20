@@ -18,7 +18,7 @@ class Config:
     width: int = 64
     depth: int = 3
     lr: float = 1e-3
-    ode_weight: float = 10.0
+    ode_weight: float = 1.0
     max_steps: int = 50000
     checkpoint_every: int = 500
     diagnostic_every: int = 100
